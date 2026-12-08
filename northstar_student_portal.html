@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -46,6 +49,7 @@
     * {
       box-sizing: border-box;
     }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: #F9F8F4;
@@ -54,46 +58,64 @@
       padding: 0;
       -webkit-font-smoothing: antialiased;
     }
+
     .font-editorial {
       font-family: 'Instrument Serif', Georgia, serif;
     }
+
     /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: transparent;
     }
+
     ::-webkit-scrollbar-thumb {
       background: rgba(35, 56, 44, 0.16);
       border-radius: 9999px;
     }
+
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(35, 56, 44, 0.28);
     }
+
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
         transform: translateY(8px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
+
     .animate-view {
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
     }
+
     .animate-float {
       animation: floatSlow 5s ease-in-out infinite;
     }
   </style>
 </head>
+
 <body class="bg-alabaster text-[#18221D] overflow-x-hidden">
 
   <!-- Toast Notification Container -->
@@ -104,18 +126,24 @@
   ====================================================================== -->
   <section id="landing-screen" class="min-h-screen w-full flex flex-col lg:flex-row">
     <!-- Left Deep Forest Green Panel (50%) -->
-    <div class="w-full lg:w-1/2 bg-forest-800 text-white flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-8 lg:py-9 relative overflow-hidden">
+    <div
+      class="w-full lg:w-1/2 bg-forest-800 text-white flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-8 lg:py-9 relative overflow-hidden">
       <!-- Top Bar -->
       <header class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-[9px] bg-lime-accent flex items-center justify-center text-forest-800 shadow-sm">
             <!-- Northstar 4-point sparkle icon -->
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2.5C12.3 7.5 14.5 9.7 19.5 10C14.5 10.3 12.3 12.5 12 17.5C11.7 12.5 9.5 10.3 4.5 10C9.5 9.7 11.7 7.5 12 2.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M18 15C18.15 17 19 17.85 21 18C19 18.15 18.15 19 18 21C17.85 19 17 18.15 15 18C17 17.85 17.85 17 18 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path
+                d="M12 2.5C12.3 7.5 14.5 9.7 19.5 10C14.5 10.3 12.3 12.5 12 17.5C11.7 12.5 9.5 10.3 4.5 10C9.5 9.7 11.7 7.5 12 2.5Z"
+                stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              <path
+                d="M18 15C18.15 17 19 17.85 21 18C19 18.15 18.15 19 18 21C17.85 19 17 18.15 15 18C17 17.85 17.85 17 18 15Z"
+                stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
             </svg>
           </div>
-          <span class="text-[19px] font-bold tracking-tight text-white">northstar<span class="text-lime-accent">.</span></span>
+          <span class="text-[19px] font-bold tracking-tight text-white">northstar<span
+              class="text-lime-accent">.</span></span>
         </div>
         <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] text-white/60 uppercase">
           UNBOXED &nbsp;·&nbsp; WEB CHALLENGE
@@ -127,13 +155,17 @@
         <!-- Status Pill -->
         <div class="inline-flex items-center gap-2.5 mb-5">
           <span class="w-2 h-2 rounded-full bg-lime-accent shadow-[0_0_8px_#C8E68C]"></span>
-          <span class="text-[10.5px] font-semibold tracking-[0.22em] text-white/75 uppercase">YOUR CAMPUS, IN SYNC</span>
+          <span class="text-[10.5px] font-semibold tracking-[0.22em] text-white/75 uppercase">YOUR CAMPUS, IN
+            SYNC</span>
         </div>
 
         <!-- Hero Heading -->
-        <h1 class="text-[46px] sm:text-[58px] xl:text-[66px] font-bold leading-[1.03] tracking-[-0.03em] text-white mb-5">
+        <h1
+          class="text-[46px] sm:text-[58px] xl:text-[66px] font-bold leading-[1.03] tracking-[-0.03em] text-white mb-5">
           Make room<br />
-          for <span class="font-editorial italic font-normal text-lime-accent text-[54px] sm:text-[68px] xl:text-[76px] tracking-normal">what’s next.</span>
+          for <span
+            class="font-editorial italic font-normal text-lime-accent text-[54px] sm:text-[68px] xl:text-[76px] tracking-normal">what’s
+            next.</span>
         </h1>
 
         <p class="text-white/75 text-[15px] sm:text-[16px] leading-relaxed mb-8 max-w-md">
@@ -141,17 +173,23 @@
         </p>
 
         <!-- Interactive Campus Architecture Card -->
-        <div id="campus-carousel-card" onclick="nextCampusSlide()" role="button" tabindex="0" aria-label="Cycle campus landmarks"
-             class="group cursor-pointer rounded-2xl overflow-hidden border border-white/10 shadow-2xl max-w-[490px] transition-transform duration-300 hover:-translate-y-0.5 select-none">
+        <div id="campus-carousel-card" onclick="nextCampusSlide()" role="button" tabindex="0"
+          aria-label="Cycle campus landmarks"
+          class="group cursor-pointer rounded-2xl overflow-hidden border border-white/10 shadow-2xl max-w-[490px] transition-transform duration-300 hover:-translate-y-0.5 select-none">
           <!-- Illustration Viewport -->
-          <div id="campus-slide-art" class="h-[195px] sm:h-[215px] w-full relative overflow-hidden transition-all duration-500">
+          <div id="campus-slide-art"
+            class="h-[195px] sm:h-[215px] w-full relative overflow-hidden transition-all duration-500">
             <!-- Rendered dynamically via JS -->
           </div>
           <!-- Card Caption Bar -->
           <div class="bg-[#9C8B63] px-5 py-3.5 flex items-center justify-between text-white">
-            <span id="campus-slide-index" class="text-[11px] font-semibold tracking-[0.18em] text-white/85">01 / 04</span>
-            <span id="campus-slide-title" class="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-white">THE NORTHSTAR QUAD</span>
-            <span class="w-6 h-6 rounded-full flex items-center justify-center text-white/90 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+            <span id="campus-slide-index" class="text-[11px] font-semibold tracking-[0.18em] text-white/85">01 /
+              04</span>
+            <span id="campus-slide-title"
+              class="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-white">THE NORTHSTAR
+              QUAD</span>
+            <span
+              class="w-6 h-6 rounded-full flex items-center justify-center text-white/90 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
               </svg>
@@ -163,43 +201,108 @@
       <!-- Footer -->
       <footer class="flex items-center justify-between pt-4 text-xs">
         <span class="font-editorial italic text-[17px] text-white/75">Curiosity takes you places.</span>
-        <span class="text-[10px] sm:text-[10.5px] tracking-[0.22em] text-white/50 uppercase">EST. 1987 &nbsp;·&nbsp; NORTHSTAR UNIVERSITY</span>
+        <span class="text-[10px] sm:text-[10.5px] tracking-[0.22em] text-white/50 uppercase">EST. 1987 &nbsp;·&nbsp;
+          NORTHSTAR UNIVERSITY</span>
       </footer>
     </div>
 
     <!-- Right Warm Alabaster Panel (50%) -->
-    <div class="w-full lg:w-1/2 bg-alabaster flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-8 lg:py-9 relative">
+    <div
+      class="w-full lg:w-1/2 bg-alabaster flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-8 lg:py-9 relative">
       <!-- Top Header -->
-      <div class="pt-1">
-        <span class="text-[10.5px] font-semibold tracking-[0.24em] text-[#7A827D] uppercase" data-i18n="welcomeTop">WELCOME TO NORTHSTAR</span>
+      <div class="pt-1 flex items-center justify-between">
+        <span class="text-[10.5px] font-semibold tracking-[0.24em] text-[#7A827D] uppercase"
+          data-i18n="welcomeTop">WELCOME TO NORTHSTAR</span>
+        <span
+          class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold tracking-[0.16em] text-forest-800 bg-[#E8EFE6] px-2.5 py-1 rounded-full uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          SSO Portal
+        </span>
       </div>
 
-      <!-- Center CTA Block -->
-      <div class="my-14 lg:my-0 max-w-[380px]">
+      <!-- Center Static Login Block for Maya Chen -->
+      <div class="my-10 lg:my-0 max-w-[400px] w-full">
         <!-- Soft Sage Icon Badge -->
-        <div class="w-12 h-12 rounded-2xl bg-[#E8EFE6] text-forest-800 flex items-center justify-center mb-7">
+        <div class="w-12 h-12 rounded-2xl bg-[#E8EFE6] text-forest-800 flex items-center justify-center mb-6">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8.5L12 14L22 8.5L12 3Z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.8V16C6 17.6569 8.68629 19 12 19C15.3137 19 18 17.6569 18 16V10.8" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M6 10.8V16C6 17.6569 8.68629 19 12 19C15.3137 19 18 17.6569 18 16V10.8" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 9.5V15" />
           </svg>
         </div>
 
-        <h2 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] leading-[1.15] text-[#18221D] mb-4" data-i18n="welcomeTitle">
-          Your campus,<br />all in one place.
+        <h2 class="text-[30px] sm:text-[34px] font-bold tracking-[-0.025em] leading-[1.15] text-[#18221D] mb-2.5"
+          data-i18n="welcomeTitle">
+          Sign in to your<br />student portal.
         </h2>
 
-        <p class="text-[14.5px] leading-relaxed text-[#646E68] mb-8" data-i18n="welcomeSub">
-          Your classes, progress, and campus updates—ready when you are.
+        <p class="text-[14px] leading-relaxed text-[#646E68] mb-6" data-i18n="welcomeSub">
+          Enter your Northstar University credentials to access your classes, attendance, and official records.
         </p>
 
-        <button onclick="enterPortal()"
-                class="group inline-flex items-center gap-3 bg-forest-800 hover:bg-forest-900 active:scale-[0.99] text-white font-semibold text-[14px] px-6 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer">
-          <span data-i18n="exploreBtn">Explore the student portal</span>
-          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </button>
+        <!-- Static Student Login Form -->
+        <form id="student-login-form" onsubmit="handleStaticLogin(event)" class="flex flex-col gap-3.5" novalidate>
+          <div>
+            <label for="login-identifier" class="block text-[11.5px] font-semibold text-[#4A534E] mb-1.5">
+              University Email or Student ID
+            </label>
+            <input id="login-identifier" type="text" value="maya.chen@northstar.edu"
+              placeholder="maya.chen@northstar.edu or NS-20481" autocomplete="username" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-warmborder focus:border-forest-800 focus:outline-none text-[13.5px] font-medium text-[#18221D] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-[11.5px] font-semibold text-[#4A534E]">
+                Password
+              </label>
+              <button type="button" onclick="fillMayaDemoCredentials()"
+                class="text-[11.5px] font-semibold text-forest-800 hover:underline cursor-pointer">
+                Auto-fill Maya’s demo login
+              </button>
+            </div>
+            <div class="relative">
+              <input id="login-password" type="password" value="northstar2025" placeholder="••••••••••••"
+                autocomplete="current-password" required
+                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-white border border-warmborder focus:border-forest-800 focus:outline-none text-[13.5px] font-medium text-[#18221D] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition" />
+              <button type="button" id="toggle-pwd-btn" onclick="toggleLoginPasswordVisibility()"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#7A827D] hover:text-[#18221D] cursor-pointer">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Validation Error Banner -->
+          <div id="login-error-msg"
+            class="hidden px-3.5 py-2.5 rounded-xl bg-[#FBEAE5] border border-[#ECC3B6] text-[#9E472F] text-[12px] font-medium">
+            Invalid credentials. Use <span class="font-bold">maya.chen@northstar.edu</span> (or <span
+              class="font-bold">NS-20481</span>) with password <span class="font-bold">northstar2025</span>.
+          </div>
+
+          <button type="submit"
+            class="mt-1 group w-full inline-flex items-center justify-center gap-2.5 bg-forest-800 hover:bg-forest-900 active:scale-[0.99] text-white font-semibold text-[14px] px-6 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer">
+            <span data-i18n="exploreBtn">Sign in as Maya Chen</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Static Demo Credential Hint Card -->
+        <div
+          class="mt-4 p-3 rounded-xl bg-sand/75 border border-[#E6E2D6] flex items-center justify-between gap-3 text-[11.5px] text-[#5B645F]">
+          <div class="truncate">
+            <span class="font-semibold text-[#18221D]">Demo Student:</span> Maya Chen (<span
+              class="font-mono text-[11px]">NS-20481</span>) · Pass: <span
+              class="font-mono text-[11px]">northstar2025</span>
+          </div>
+          <button type="button" onclick="fillMayaDemoCredentials()"
+            class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-warmborder text-[11px] font-semibold text-forest-800 hover:bg-alabaster transition cursor-pointer">
+            Fill
+          </button>
+        </div>
       </div>
 
       <!-- Bottom Footer -->
@@ -208,20 +311,25 @@
 
         <!-- Interactive Language Selector -->
         <div class="relative">
-          <button onclick="toggleLangMenu(event)" class="inline-flex items-center gap-1.5 text-[#5D6661] hover:text-[#18221D] font-medium px-2.5 py-1.5 rounded-lg hover:bg-black/5 transition cursor-pointer">
+          <button onclick="toggleLangMenu(event)"
+            class="inline-flex items-center gap-1.5 text-[#5D6661] hover:text-[#18221D] font-medium px-2.5 py-1.5 rounded-lg hover:bg-black/5 transition cursor-pointer">
             <span id="current-lang-label">EN</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
             </svg>
           </button>
-          <div id="lang-menu" class="hidden absolute right-0 bottom-10 w-36 bg-white border border-warmborder rounded-xl shadow-lg py-1.5 z-30">
-            <button onclick="setLanguage('EN')" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
+          <div id="lang-menu"
+            class="hidden absolute right-0 bottom-10 w-36 bg-white border border-warmborder rounded-xl shadow-lg py-1.5 z-30">
+            <button onclick="setLanguage('EN')"
+              class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
               <span>English (EN)</span><span class="text-forest-800 font-bold" id="lang-check-EN">✓</span>
             </button>
-            <button onclick="setLanguage('ES')" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
+            <button onclick="setLanguage('ES')"
+              class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
               <span>Español (ES)</span><span class="text-forest-800 font-bold hidden" id="lang-check-ES">✓</span>
             </button>
-            <button onclick="setLanguage('FR')" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
+            <button onclick="setLanguage('FR')"
+              class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-alabaster flex items-center justify-between">
               <span>Français (FR)</span><span class="text-forest-800 font-bold hidden" id="lang-check-FR">✓</span>
             </button>
           </div>
@@ -236,23 +344,31 @@
   <div id="portal-shell" class="hidden min-h-screen w-full flex bg-alabaster">
 
     <!-- Mobile Sidebar Backdrop -->
-    <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
+    <div id="sidebar-backdrop" onclick="closeMobileSidebar()"
+      class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
 
     <!-- Persistent Left Sidebar (#23382C) -->
-    <aside id="portal-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[256px] shrink-0 bg-forest-800 text-white flex flex-col justify-between px-4 py-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 select-none">
+    <aside id="portal-sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[256px] shrink-0 bg-forest-800 text-white flex flex-col justify-between px-4 py-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 select-none">
       <div class="flex flex-col gap-5 overflow-y-auto pr-0.5">
         <!-- Top Brand Logo -->
         <div class="flex items-center justify-between px-2">
           <button onclick="navigateTo('overview')" class="flex items-center gap-2.5 text-left cursor-pointer">
             <div class="w-8 h-8 rounded-[9px] bg-lime-accent flex items-center justify-center text-forest-800">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2.5C12.3 7.5 14.5 9.7 19.5 10C14.5 10.3 12.3 12.5 12 17.5C11.7 12.5 9.5 10.3 4.5 10C9.5 9.7 11.7 7.5 12 2.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-                <path d="M18 15C18.15 17 19 17.85 21 18C19 18.15 18.15 19 18 21C17.85 19 17 18.15 15 18C17 17.85 17.85 17 18 15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path
+                  d="M12 2.5C12.3 7.5 14.5 9.7 19.5 10C14.5 10.3 12.3 12.5 12 17.5C11.7 12.5 9.5 10.3 4.5 10C9.5 9.7 11.7 7.5 12 2.5Z"
+                  stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+                <path
+                  d="M18 15C18.15 17 19 17.85 21 18C19 18.15 18.15 19 18 21C17.85 19 17 18.15 15 18C17 17.85 17.85 17 18 15Z"
+                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
               </svg>
             </div>
-            <span class="text-[19px] font-bold tracking-tight text-white">northstar<span class="text-lime-accent">.</span></span>
+            <span class="text-[19px] font-bold tracking-tight text-white">northstar<span
+                class="text-lime-accent">.</span></span>
           </button>
-          <button onclick="closeMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10">
+          <button onclick="closeMobileSidebar()"
+            class="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -261,9 +377,11 @@
 
         <!-- Institution Switcher Card -->
         <div class="relative">
-          <button onclick="toggleInstitutionMenu(event)" class="w-full bg-forest-700/60 hover:bg-forest-700 border border-white/10 rounded-xl p-2.5 flex items-center justify-between transition cursor-pointer text-left">
+          <button onclick="toggleInstitutionMenu(event)"
+            class="w-full bg-forest-700/60 hover:bg-forest-700 border border-white/10 rounded-xl p-2.5 flex items-center justify-between transition cursor-pointer text-left">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-8 h-8 rounded-lg bg-[#E6E5DF] text-forest-800 font-bold text-xs flex items-center justify-center shrink-0">
+              <div
+                class="w-8 h-8 rounded-lg bg-[#E6E5DF] text-forest-800 font-bold text-xs flex items-center justify-center shrink-0">
                 N
               </div>
               <div class="truncate">
@@ -271,21 +389,25 @@
                 <div id="institution-subtitle" class="text-[11px] text-white/60 truncate">Undergraduate</div>
               </div>
             </div>
-            <svg class="w-4 h-4 text-white/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="w-4 h-4 text-white/60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
             </svg>
           </button>
 
           <!-- Dropdown Popover -->
-          <div id="institution-menu" class="hidden absolute left-0 right-0 top-[54px] bg-forest-900 border border-white/15 rounded-xl shadow-xl p-1.5 z-30">
-            <button onclick="selectProgramTrack('Undergraduate')" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-white/10 flex items-center justify-between text-white">
+          <div id="institution-menu"
+            class="hidden absolute left-0 right-0 top-[54px] bg-forest-900 border border-white/15 rounded-xl shadow-xl p-1.5 z-30">
+            <button onclick="selectProgramTrack('Undergraduate')"
+              class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-white/10 flex items-center justify-between text-white">
               <div>
                 <div class="font-semibold">Undergraduate</div>
                 <div class="text-[10.5px] text-white/55">BSc Computer Science · Year 2</div>
               </div>
               <span id="track-check-undergrad" class="text-lime-accent font-bold">✓</span>
             </button>
-            <button onclick="selectProgramTrack('Honours Track')" class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-white/10 flex items-center justify-between text-white mt-0.5">
+            <button onclick="selectProgramTrack('Honours Track')"
+              class="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-white/10 flex items-center justify-between text-white mt-0.5">
               <div>
                 <div class="font-semibold">Honours Research Track</div>
                 <div class="text-[10.5px] text-white/55">Computing & Design Lab</div>
@@ -299,16 +421,19 @@
         <div>
           <div class="px-2.5 mb-2 text-[10px] font-semibold tracking-[0.18em] text-white/45 uppercase">YOUR SPACE</div>
           <nav class="flex flex-col gap-1" id="sidebar-nav">
-            <button data-nav="overview" onclick="navigateTo('overview')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="overview" onclick="navigateTo('overview')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
                 </svg>
                 <span>Overview</span>
               </span>
             </button>
 
-            <button data-nav="profile" onclick="navigateTo('profile')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="profile" onclick="navigateTo('profile')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <circle cx="12" cy="8" r="4" />
@@ -318,7 +443,8 @@
               </span>
             </button>
 
-            <button data-nav="attendance" onclick="navigateTo('attendance')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="attendance" onclick="navigateTo('attendance')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <rect x="3" y="4" width="18" height="17" rx="3" />
@@ -328,30 +454,37 @@
               </span>
             </button>
 
-            <button data-nav="courses" onclick="navigateTo('courses')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="courses" onclick="navigateTo('courses')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H12v17H6.5A2.5 2.5 0 004 22V5.5zM20 5.5A2.5 2.5 0 0017.5 3H12v17h5.5A2.5 2.5 0 0120 22V5.5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 5.5A2.5 2.5 0 016.5 3H12v17H6.5A2.5 2.5 0 004 22V5.5zM20 5.5A2.5 2.5 0 0017.5 3H12v17h5.5A2.5 2.5 0 0120 22V5.5z" />
                 </svg>
                 <span>My courses</span>
               </span>
             </button>
 
-            <button data-nav="results" onclick="navigateTo('results')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="results" onclick="navigateTo('results')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4" />
                 </svg>
                 <span>Results</span>
               </span>
-              <span id="results-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/15 text-white">2</span>
+              <span id="results-badge"
+                class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/15 text-white">2</span>
             </button>
 
-            <button data-nav="notifications" onclick="navigateTo('notifications')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+            <button data-nav="notifications" onclick="navigateTo('notifications')"
+              class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
               <span class="flex items-center gap-3">
                 <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
                 <span>Notifications</span>
               </span>
@@ -362,8 +495,10 @@
 
         <!-- CAMPUS TOOLS -->
         <div>
-          <div class="px-2.5 mb-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/45 uppercase">CAMPUS TOOLS</div>
-          <button onclick="openHelpModal()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13.5px] font-medium text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <div class="px-2.5 mb-1.5 text-[10px] font-semibold tracking-[0.18em] text-white/45 uppercase">CAMPUS TOOLS
+          </div>
+          <button onclick="openHelpModal()"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[13.5px] font-medium text-white/75 hover:text-white hover:bg-white/10 transition cursor-pointer">
             <span class="flex items-center gap-3">
               <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                 <circle cx="12" cy="12" r="9" />
@@ -371,7 +506,8 @@
               </svg>
               <span>Help & support</span>
             </span>
-            <svg class="w-3.5 h-3.5 text-white/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="w-3.5 h-3.5 text-white/50" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
             </svg>
           </button>
@@ -400,17 +536,22 @@
 
       <!-- Bottom Settings & User Pill -->
       <div class="pt-3 border-t border-white/10 flex flex-col gap-2">
-        <button data-nav="settings" onclick="navigateTo('settings')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
+        <button data-nav="settings" onclick="navigateTo('settings')"
+          class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13.5px] font-medium transition cursor-pointer">
           <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
             <circle cx="12" cy="12" r="3" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
           </svg>
           <span>Settings</span>
         </button>
 
-        <div onclick="navigateTo('profile')" role="button" tabindex="0" class="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
+        <div onclick="navigateTo('profile')" role="button" tabindex="0"
+          class="flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-white/10 transition cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-7 h-7 rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-[11px] flex items-center justify-center shrink-0" id="sidebar-avatar">MC</div>
+            <div
+              class="w-7 h-7 rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-[11px] flex items-center justify-center shrink-0"
+              id="sidebar-avatar">MC</div>
             <span class="text-[13px] font-medium text-white truncate" id="sidebar-username">Maya Chen</span>
           </div>
           <span class="text-white/50 text-sm tracking-widest">•••</span>
@@ -421,7 +562,8 @@
     <!-- Main Right Workspace Area -->
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       <!-- Persistent Top Header Bar -->
-      <header class="sticky top-0 z-20 bg-alabaster/90 backdrop-blur-md border-b border-warmborder/70 px-5 sm:px-8 lg:px-10 h-[66px] flex items-center justify-between gap-4">
+      <header
+        class="sticky top-0 z-20 bg-alabaster/90 backdrop-blur-md border-b border-warmborder/70 px-5 sm:px-8 lg:px-10 h-[66px] flex items-center justify-between gap-4">
         <!-- Left: Mobile Hamburger + Breadcrumb -->
         <div class="flex items-center gap-3 min-w-0">
           <button onclick="openMobileSidebar()" class="lg:hidden p-2 -ml-2 rounded-xl text-[#3E4943] hover:bg-black/5">
@@ -439,34 +581,43 @@
         <!-- Right: Search Bar + Quick Actions -->
         <div class="flex items-center gap-2.5 sm:gap-3">
           <!-- Command Search Trigger -->
-          <button onclick="openCommandModal()" class="flex items-center justify-between gap-3 bg-white hover:bg-[#FCFBF8] border border-warmborder rounded-xl px-3.5 py-2 text-[13px] text-[#8A928D] w-[170px] sm:w-[235px] transition shadow-[0_1px_2px_rgba(0,0,0,0.02)] cursor-pointer">
+          <button onclick="openCommandModal()"
+            class="flex items-center justify-between gap-3 bg-white hover:bg-[#FCFBF8] border border-warmborder rounded-xl px-3.5 py-2 text-[13px] text-[#8A928D] w-[170px] sm:w-[235px] transition shadow-[0_1px_2px_rgba(0,0,0,0.02)] cursor-pointer">
             <span class="flex items-center gap-2 truncate">
-              <svg class="w-4 h-4 text-[#8A928D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="w-4 h-4 text-[#8A928D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
                 <circle cx="11" cy="11" r="7" />
                 <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
               </svg>
               <span class="truncate">Search anything..</span>
             </span>
-            <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10.5px] font-semibold text-[#7A827D] bg-alabaster border border-warmborder rounded-md">⌘ K</kbd>
+            <kbd
+              class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10.5px] font-semibold text-[#7A827D] bg-alabaster border border-warmborder rounded-md">⌘
+              K</kbd>
           </button>
 
           <!-- Notification Bell -->
-          <button onclick="navigateTo('notifications')" aria-label="Notifications" class="relative w-9 h-9 rounded-xl hover:bg-black/5 flex items-center justify-center text-[#3D4742] transition cursor-pointer">
+          <button onclick="navigateTo('notifications')" aria-label="Notifications"
+            class="relative w-9 h-9 rounded-xl hover:bg-black/5 flex items-center justify-center text-[#3D4742] transition cursor-pointer">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
             <span id="header-notif-dot" class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-sage"></span>
           </button>
 
           <!-- User Avatar Chip -->
-          <button onclick="navigateTo('profile')" id="header-avatar" class="w-8 h-8 rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-[11.5px] flex items-center justify-center hover:ring-2 hover:ring-forest-800/20 transition cursor-pointer">
+          <button onclick="navigateTo('profile')" id="header-avatar"
+            class="w-8 h-8 rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-[11.5px] flex items-center justify-center hover:ring-2 hover:ring-forest-800/20 transition cursor-pointer">
             MC
           </button>
 
           <!-- Exit / Return to Welcome Screen -->
-          <button onclick="exitPortal()" title="Return to Welcome Screen" aria-label="Return to Welcome Screen" class="w-9 h-9 rounded-xl hover:bg-black/5 flex items-center justify-center text-[#5A645E] hover:text-[#18221D] transition cursor-pointer">
+          <button onclick="exitPortal()" title="Return to Welcome Screen" aria-label="Return to Welcome Screen"
+            class="w-9 h-9 rounded-xl hover:bg-black/5 flex items-center justify-center text-[#5A645E] hover:text-[#18221D] transition cursor-pointer">
             <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
             </svg>
           </button>
         </div>
@@ -478,13 +629,15 @@
       </main>
 
       <!-- Subtle Portal Footer -->
-      <footer class="px-5 sm:px-8 lg:px-10 py-4 border-t border-warmborder/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#8A928D] max-w-[1360px] w-full mx-auto">
+      <footer
+        class="px-5 sm:px-8 lg:px-10 py-4 border-t border-warmborder/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#8A928D] max-w-[1360px] w-full mx-auto">
         <span>© 2025 Northstar University</span>
         <span class="inline-flex items-center gap-2 text-[#5E6862]">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
           All systems operational
         </span>
-        <button onclick="showToast('Northstar Student Privacy & Academic Honor Code (2025 Edition)')" class="hover:text-[#18221D] transition cursor-pointer">Privacy & terms</button>
+        <button onclick="showToast('Northstar Student Privacy & Academic Honor Code (2025 Edition)')"
+          class="hover:text-[#18221D] transition cursor-pointer">Privacy & terms</button>
       </footer>
     </div>
   </div>
@@ -492,8 +645,10 @@
   <!-- =====================================================================
        MODALS (Command Search, Course Details, Timetable, Edit Profile, Help)
   ====================================================================== -->
-  <div id="modal-backdrop" onclick="closeActiveModal()" class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
-    <div id="modal-box" onclick="event.stopPropagation()" class="bg-white border border-warmborder rounded-2xl shadow-2xl w-full max-w-xl max-h-[88vh] overflow-y-auto animate-view">
+  <div id="modal-backdrop" onclick="closeActiveModal()"
+    class="fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div id="modal-box" onclick="event.stopPropagation()"
+      class="bg-white border border-warmborder rounded-2xl shadow-2xl w-full max-w-xl max-h-[88vh] overflow-y-auto animate-view">
       <!-- Modal content dynamically rendered -->
     </div>
   </div>
@@ -622,21 +777,21 @@
     const I18N = {
       EN: {
         welcomeTop: 'WELCOME TO NORTHSTAR',
-        welcomeTitle: 'Your campus,<br />all in one place.',
-        welcomeSub: 'Your classes, progress, and campus updates—ready when you are.',
-        exploreBtn: 'Explore the student portal'
+        welcomeTitle: 'Sign in to your<br />student portal.',
+        welcomeSub: 'Enter your Northstar University credentials to access your classes, attendance, and official records.',
+        exploreBtn: 'Sign in as Maya Chen'
       },
       ES: {
         welcomeTop: 'BIENVENIDO A NORTHSTAR',
-        welcomeTitle: 'Tu campus,<br />todo en un solo lugar.',
-        welcomeSub: 'Tus clases, progreso y novedades del campus—listos cuando tú lo estés.',
-        exploreBtn: 'Explorar el portal estudiantil'
+        welcomeTitle: 'Inicia sesión en tu<br />portal estudiantil.',
+        welcomeSub: 'Ingresa tus credenciales de Northstar University para acceder a tus clases, asistencia y calificaciones oficiales.',
+        exploreBtn: 'Entrar como Maya Chen'
       },
       FR: {
         welcomeTop: 'BIENVENUE À NORTHSTAR',
-        welcomeTitle: 'Votre campus,<br />au même endroit.',
-        welcomeSub: 'Vos cours, vos progrès et les actualités du campus—prêts quand vous l’êtes.',
-        exploreBtn: 'Explorer le portail étudiant'
+        welcomeTitle: 'Connectez-vous à votre<br />portail étudiant.',
+        welcomeSub: 'Entrez vos identifiants Northstar University pour accéder à vos cours, présences et relevés officiels.',
+        exploreBtn: 'Se connecter en tant que Maya Chen'
       }
     };
 
@@ -644,8 +799,10 @@
       currentSlide: 0,
       lang: 'EN',
       activeRoute: 'overview',
+      isAuthenticated: false,
       programTrack: 'Undergraduate',
       attendanceTerm: 'Fall semester',
+      officialGPA: '2.83',
       profile: {
         name: 'Maya Chen',
         initials: 'MC',
@@ -872,6 +1029,44 @@
       document.getElementById('lang-menu').classList.add('hidden');
     }
 
+    function fillMayaDemoCredentials() {
+      const idInput = document.getElementById('login-identifier');
+      const pwdInput = document.getElementById('login-password');
+      const errBox = document.getElementById('login-error-msg');
+      if (idInput) idInput.value = 'maya.chen@northstar.edu';
+      if (pwdInput) pwdInput.value = 'northstar2025';
+      if (errBox) errBox.classList.add('hidden');
+      showToast('Filled Maya Chen’s static demo credentials');
+    }
+
+    function toggleLoginPasswordVisibility() {
+      const pwdInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-pwd-btn');
+      if (!pwdInput || !toggleBtn) return;
+      const isHidden = pwdInput.type === 'password';
+      pwdInput.type = isHidden ? 'text' : 'password';
+      toggleBtn.textContent = isHidden ? 'Hide' : 'Show';
+    }
+
+    function handleStaticLogin(e) {
+      e.preventDefault();
+      const rawId = (document.getElementById('login-identifier')?.value || '').trim().toLowerCase();
+      const rawPwd = (document.getElementById('login-password')?.value || '').trim();
+      const errBox = document.getElementById('login-error-msg');
+
+      const validIds = ['maya.chen@northstar.edu', 'ns-20481', 'ns–20481', 'maya chen'];
+      const validPwds = ['northstar2025', 'maya123'];
+
+      if (validIds.includes(rawId) && validPwds.includes(rawPwd)) {
+        if (errBox) errBox.classList.add('hidden');
+        state.isAuthenticated = true;
+        enterPortal();
+        showToast('Signed in as Maya Chen (NS–20481)');
+      } else {
+        if (errBox) errBox.classList.remove('hidden');
+      }
+    }
+
     function enterPortal() {
       document.getElementById('landing-screen').classList.add('hidden');
       document.getElementById('portal-shell').classList.remove('hidden');
@@ -880,9 +1075,14 @@
     }
 
     function exitPortal() {
+      state.isAuthenticated = false;
+      state.activeRoute = 'overview';
       document.getElementById('portal-shell').classList.add('hidden');
       document.getElementById('landing-screen').classList.remove('hidden');
+      const errBox = document.getElementById('login-error-msg');
+      if (errBox) errBox.classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Signed out of Northstar Student Portal');
     }
 
     // =========================================================================
@@ -965,9 +1165,9 @@
       return `
         <div class="flex items-end gap-[3px] h-7">
           ${heights.map((h, idx) => {
-            const isHighlighted = idx >= heights.length - activeCount;
-            return `<span class="w-[3.5px] rounded-full ${isHighlighted ? 'bg-sage' : 'bg-[#E2E0D8]'}" style="height: ${h}px;"></span>`;
-          }).join('')}
+        const isHighlighted = idx >= heights.length - activeCount;
+        return `<span class="w-[3.5px] rounded-full ${isHighlighted ? 'bg-sage' : 'bg-[#E2E0D8]'}" style="height: ${h}px;"></span>`;
+      }).join('')}
         </div>
       `;
     }
@@ -975,17 +1175,13 @@
     // =========================================================================
     // PAGE 1: OVERVIEW (Screenshot 2)
     // =========================================================================
-    function calculateLiveGPA() {
-      // Matches screenshot default 2.83 when untouched, or dynamically updates if user simulates grades
-      if (!state.gpaSimulated) return '2.83';
-      const totalPts = state.courses.reduce((sum, c) => sum + (GRADE_POINTS[c.grade] || 3.5) * c.credits, 0);
-      const totalCredits = state.courses.reduce((sum, c) => sum + c.credits, 0);
-      return (totalPts / totalCredits).toFixed(2);
+    function getOfficialGPA() {
+      return state.officialGPA;
     }
 
     function renderOverviewPage() {
       const firstName = state.profile.name.split(' ')[0];
-      const currentGPA = calculateLiveGPA();
+      const currentGPA = getOfficialGPA();
       const att = state.attendanceByTerm['Fall semester'];
 
       return `
@@ -1141,7 +1337,16 @@
           <!-- COURSE GRADE POINTS USED Card -->
           <div class="bg-white border border-warmborder rounded-2xl px-6 py-5">
             <div class="flex items-center justify-between pb-3.5 border-b border-warmborder/80">
-              <span class="text-[10.5px] font-semibold tracking-[0.18em] text-[#88918C] uppercase">COURSE GRADE POINTS USED</span>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[10.5px] font-semibold tracking-[0.18em] text-[#88918C] uppercase">COURSE GRADE POINTS USED</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-alabaster border border-warmborder text-[10px] font-semibold text-[#6B736E]">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="11" width="16" height="10" rx="2" />
+                    <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                  </svg>
+                  Official · Read-only
+                </span>
+              </div>
               <span class="text-[11.5px] text-[#88918C]">4 credits each</span>
             </div>
             <div class="divide-y divide-warmborder/70">
@@ -1211,341 +1416,31 @@
     }
 
     // =========================================================================
-    // PAGE 2: MY PROFILE (Screenshot 3)
+    // PAGE 5: RESULTS (Badge 2 — Official Read-Only Registrar Record)
     // =========================================================================
-    function renderProfilePage() {
-      const p = state.profile;
-      return `
-        <div class="animate-view flex flex-col gap-6">
-          <!-- Page Header -->
-          <div>
-            <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">YOUR DETAILS</div>
-            <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">My profile</h1>
-            <p class="text-[14px] text-[#6B736E] mt-1">Your student identity, all in one place.</p>
-          </div>
-
-          <!-- Student Identity Hero Card -->
-          <div class="bg-white border border-warmborder rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-            <div class="flex items-center gap-5">
-              <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">
-                ${p.initials}
-              </div>
-              <div>
-                <div class="inline-flex items-center gap-2 mb-1">
-                  <span class="w-2 h-2 rounded-full bg-sage"></span>
-                  <span class="text-[10px] font-semibold tracking-[0.18em] text-[#7D8680] uppercase">${p.status}</span>
-                </div>
-                <h2 class="text-[22px] sm:text-[25px] font-bold text-[#18221D] tracking-tight">${p.name}</h2>
-                <p class="text-[13px] text-[#6B736E] mt-0.5">${p.degree} &nbsp;·&nbsp; ${p.year}</p>
-              </div>
-            </div>
-
-            <button onclick="openEditProfileModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-alabaster border border-warmborder text-[13px] font-semibold text-[#18221D] shadow-2xs transition cursor-pointer">
-              <svg class="w-4 h-4 text-[#5A645E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <circle cx="12" cy="12" r="3" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
-              </svg>
-              <span>Edit profile</span>
-            </button>
-          </div>
-
-          <!-- 2-Column Metadata Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">Student ID</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.studentId}</div>
-            </div>
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">University email</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.email}</div>
-            </div>
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">Degree programme</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.degree}</div>
-            </div>
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">Academic year</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.year}</div>
-            </div>
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">Faculty</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.faculty}</div>
-            </div>
-            <div class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
-              <div class="text-[12px] text-[#88918C] mb-1.5">Expected graduation</div>
-              <div class="text-[15.5px] font-bold text-[#18221D]">${p.graduation}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // PAGE 3: ATTENDANCE (Screenshot 4)
-    // =========================================================================
-    function changeAttendanceTerm(val) {
-      state.attendanceTerm = val;
-      navigateTo('attendance');
-    }
-
-    function renderAttendancePage() {
-      const data = state.attendanceByTerm[state.attendanceTerm] || state.attendanceByTerm['Fall semester'];
-      return `
-        <div class="animate-view flex flex-col gap-6">
-          <!-- Page Header & Term Dropdown -->
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">SHOWING UP COUNTS</div>
-              <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">Attendance</h1>
-              <p class="text-[14px] text-[#6B736E] mt-1">Your class attendance at a glance.</p>
-            </div>
-
-            <div>
-              <select onchange="changeAttendanceTerm(this.value)" aria-label="Select semester"
-                      class="bg-white border border-warmborder rounded-xl px-4 py-2.5 text-[13px] font-medium text-[#18221D] shadow-2xs focus:outline-none focus:border-forest-800 cursor-pointer">
-                <option value="Fall semester" ${state.attendanceTerm === 'Fall semester' ? 'selected' : ''}>Fall semester</option>
-                <option value="Spring semester (Prior)" ${state.attendanceTerm === 'Spring semester (Prior)' ? 'selected' : ''}>Spring semester (Prior)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- 3 Summary KPI Cards -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white border border-warmborder rounded-2xl p-6">
-              <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-3">OVERALL ATTENDANCE</div>
-              <div class="text-[36px] font-bold tracking-tight text-[#18221D] leading-none mb-3">
-                ${data.overall}<span class="text-[22px] font-semibold text-[#5E6862]">%</span>
-              </div>
-              <div class="text-[12px] text-[#7A827D]">Above the 85% university requirement</div>
-            </div>
-
-            <div class="bg-white border border-warmborder rounded-2xl p-6">
-              <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-3">CLASSES ATTENDED</div>
-              <div class="text-[36px] font-bold tracking-tight text-[#18221D] leading-none mb-3">
-                ${data.attended} <span class="text-[18px] font-medium text-[#98A09B]">/ ${data.total}</span>
-              </div>
-              <div class="text-[12px] text-[#7A827D]">Across 4 enrolled courses</div>
-            </div>
-
-            <div class="bg-white border border-warmborder rounded-2xl p-6">
-              <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-3">ABSENCES</div>
-              <div class="text-[36px] font-bold tracking-tight text-[#18221D] leading-none mb-3">
-                ${data.absences}
-              </div>
-              <div class="text-[12px] text-[#7A827D]">${data.absenceNote}</div>
-            </div>
-          </div>
-
-          <!-- Weekly Breakdown Pill Bar Chart Card -->
-          <div class="bg-white border border-warmborder rounded-2xl p-6 sm:p-7">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
-              <div>
-                <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-1">WEEKLY BREAKDOWN</div>
-                <h2 class="text-[18px] font-bold text-[#18221D]">Attendance by week</h2>
-              </div>
-              <div class="flex items-center gap-5 text-[12px] font-medium text-[#5E6862]">
-                <span class="inline-flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-[3px] bg-sage"></span>
-                  <span>Present</span>
-                </span>
-                <span class="inline-flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-[3px] bg-terracotta"></span>
-                  <span>Absent</span>
-                </span>
-              </div>
-            </div>
-
-            <!-- Bar Chart Grid -->
-            <div class="relative pt-4 pb-2">
-              <!-- Subtle Horizontal Gridlines -->
-              <div class="absolute inset-x-0 top-4 bottom-8 flex flex-col justify-between pointer-events-none">
-                <div class="border-b border-warmborder/70 w-full"></div>
-                <div class="border-b border-warmborder/70 w-full"></div>
-                <div class="border-b border-warmborder/70 w-full"></div>
-                <div class="border-b border-warmborder/70 w-full"></div>
-                <div class="border-b border-warmborder w-full"></div>
-              </div>
-
-              <!-- 8 Pill Columns -->
-              <div class="relative z-10 grid grid-cols-8 gap-2 sm:gap-4 items-end h-[215px] px-2 sm:px-8">
-                ${data.weeks.map((w) => `
-                  <div class="group flex flex-col items-center h-full justify-end relative">
-                    <!-- Hover Tooltip -->
-                    <div class="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none absolute -top-9 bg-forest-900 text-white text-[10.5px] font-medium px-2.5 py-1 rounded-lg whitespace-nowrap shadow-md z-20">
-                      ${w.presentCount} present${w.absentCount ? ` · ${w.absentCount} absent` : ''}
-                    </div>
-
-                    <!-- Pill Track -->
-                    <div class="w-2.5 sm:w-3 h-[185px] bg-[#F2F0E8] rounded-md overflow-hidden flex flex-col justify-end">
-                      <!-- Present Sage Bar -->
-                      <div class="w-full bg-sage transition-all duration-500 ${w.absentPct > 0 ? 'rounded-t-md' : 'rounded-md'}" style="height: ${w.presentPct}%;"></div>
-                      <!-- Absent Terracotta Segment -->
-                      ${w.absentPct > 0 ? `<div class="w-full bg-terracotta transition-all duration-500" style="height: ${w.absentPct}%;"></div>` : ''}
-                    </div>
-
-                    <span class="mt-3 text-[10.5px] sm:text-[11px] font-medium text-[#88918C] tracking-tight">${w.label}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Recent Classes · Fall Semester Log -->
-          <div class="bg-white border border-warmborder rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-1">RECENT CLASSES · FALL SEMESTER</div>
-                <h3 class="text-[17px] font-bold text-[#18221D]">Latest attendance</h3>
-              </div>
-              <button onclick="showToast('Excuse documentation portal is open for unexcused absences.')" class="text-[12px] font-semibold text-forest-800 hover:underline cursor-pointer">
-                Submit excuse note
-              </button>
-            </div>
-
-            <div class="divide-y divide-warmborder/80">
-              ${data.recentLogs.map((log) => {
-                const badgeClass = log.status === 'Present'
-                  ? 'bg-[#E6F1E9] text-[#3F7A52]'
-                  : log.status === 'Excused'
-                    ? 'bg-[#EFECE2] text-[#7D7156]'
-                    : 'bg-[#FBEAE5] text-[#B85D43]';
-                return `
-                  <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <div class="text-[13.5px] font-semibold text-[#18221D]">${log.course}</div>
-                      <div class="text-[12px] text-[#88918C]">${log.date} · ${log.time}</div>
-                    </div>
-                    <span class="self-start sm:self-center px-3 py-1 rounded-full text-[11.5px] font-semibold ${badgeClass}">
-                      ${log.status}
-                    </span>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // PAGE 4: MY COURSES (Screenshot 5)
-    // =========================================================================
-    function renderCoursesPage() {
-      return `
-        <div class="animate-view flex flex-col gap-6">
-          <!-- Page Header & Timetable Button -->
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">FALL SEMESTER &nbsp;·&nbsp; 2025</div>
-              <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">My courses</h1>
-              <p class="text-[14px] text-[#6B736E] mt-1">Everything you’re learning this semester.</p>
-            </div>
-
-            <button onclick="openTimetableModal()" class="self-start sm:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-alabaster border border-warmborder text-[13px] font-semibold text-[#18221D] shadow-2xs transition cursor-pointer">
-              <svg class="w-4 h-4 text-[#5A645E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                <rect x="3" y="4" width="18" height="17" rx="3" />
-                <path stroke-linecap="round" d="M8 2v4M16 2v4M3 9h18" />
-              </svg>
-              <span>Timetable</span>
-            </button>
-          </div>
-
-          <!-- 2x2 Course Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            ${state.courses.map((course) => `
-              <div onclick="openCourseModal('${course.id}')" role="button" tabindex="0"
-                   class="group bg-white border border-warmborder hover:border-[#CFCBC0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition shadow-[0_1px_2px_rgba(0,0,0,0.015)] hover:shadow-md cursor-pointer">
-                <div>
-                  <!-- Top Icon + Grade Badge -->
-                  <div class="flex items-start justify-between mb-6">
-                    <div class="w-11 h-11 rounded-xl ${course.iconBg} ${course.iconColor} flex items-center justify-center">
-                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 016.5 3H12v17H6.5A2.5 2.5 0 004 22V5.5zM20 5.5A2.5 2.5 0 0017.5 3H12v17h5.5A2.5 2.5 0 0120 22V5.5z" />
-                      </svg>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#E9F1E8] text-forest-800 font-bold text-[12px]">
-                      ${course.grade}
-                    </span>
-                  </div>
-
-                  <!-- Course Code & Credits -->
-                  <div class="text-[10.5px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-1.5">
-                    ${course.code} &nbsp;·&nbsp; ${course.credits} CREDITS
-                  </div>
-
-                  <!-- Course Title & Instructor -->
-                  <h2 class="text-[19px] sm:text-[20px] font-bold text-[#18221D] tracking-tight">${course.title}</h2>
-                  <p class="text-[13px] text-[#7A827D] mt-1">${course.instructor}</p>
-                </div>
-
-                <!-- Progress Bar & Link -->
-                <div class="mt-7">
-                  <div class="flex items-center justify-between text-[12px] mb-2">
-                    <span class="text-[#7A827D]">Course progress</span>
-                    <span class="font-bold text-[#18221D]">${course.progress}%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#ECEAE2] rounded-full overflow-hidden">
-                    <div class="h-full bg-sage rounded-full transition-all duration-500" style="width: ${course.progress}%;"></div>
-                  </div>
-
-                  <div class="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#18221D] group-hover:text-forest-700">
-                    <span>View course details</span>
-                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // PAGE 5: RESULTS (Badge 2)
-    // =========================================================================
-    function simulateCourseGrade(courseId, newGrade) {
-      const course = state.courses.find((c) => c.id === courseId);
-      if (!course) return;
-      course.grade = newGrade;
-      course.overviewPts = GRADE_POINTS[newGrade].toFixed(1);
-      state.gpaSimulated = true;
-      navigateTo('results');
-      showToast(`Simulated ${course.code} grade as ${newGrade}`);
-    }
-
-    function resetSimulatedGrades() {
-      const defaults = { cs241: ['A', '4.0'], cs210: ['A-', '0.0'], ma202: ['B+', '3.3'], rs105: ['A', '4.0'] };
-      state.courses.forEach((c) => {
-        c.grade = defaults[c.id][0];
-        c.overviewPts = defaults[c.id][1];
-      });
-      state.gpaSimulated = false;
-      navigateTo('results');
-      showToast('Restored official term grades');
-    }
-
     function renderResultsPage() {
-      const simulatedGPA = (
-        state.courses.reduce((sum, c) => sum + (GRADE_POINTS[c.grade] || 3.7) * c.credits, 0) /
-        state.courses.reduce((sum, c) => sum + c.credits, 0)
-      ).toFixed(2);
+      const officialGPA = getOfficialGPA();
 
       return `
         <div class="animate-view flex flex-col gap-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">ACADEMIC RECORD</div>
+              <div class="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">
+                <span>ACADEMIC RECORD</span>
+                <span>·</span>
+                <span class="text-forest-800">VERIFIED BY REGISTRAR</span>
+              </div>
               <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">Results</h1>
-              <p class="text-[14px] text-[#6B736E] mt-1">Official term grades and interactive GPA what-if calculator.</p>
+              <p class="text-[14px] text-[#6B736E] mt-1">Official term grades and verified credit-weighted GPA record.</p>
             </div>
             <div class="flex items-center gap-2.5">
-              ${state.gpaSimulated ? `
-                <button onclick="resetSimulatedGrades()" class="px-4 py-2.5 rounded-xl bg-sand text-[#18221D] text-[12.5px] font-semibold hover:bg-[#E5E0D2] transition cursor-pointer">
-                  Reset official grades
-                </button>
-              ` : ''}
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#E8EFE6] text-forest-800 text-[12px] font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                </svg>
+                Official Registrar Record · Read-only
+              </span>
               <button onclick="showToast('Official Fall 2025 Unofficial Transcript PDF prepared!')" class="px-4 py-2.5 rounded-xl bg-forest-800 text-white text-[13px] font-semibold hover:bg-forest-900 transition cursor-pointer">
                 Download transcript
               </button>
@@ -1556,10 +1451,10 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-white border border-warmborder rounded-2xl p-6">
               <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-2">
-                ${state.gpaSimulated ? 'SIMULATED TERM GPA' : 'TERM WEIGHTED GPA'}
+                OFFICIAL TERM GPA
               </div>
-              <div class="text-[34px] font-bold text-[#18221D]">${simulatedGPA} <span class="text-[16px] font-medium text-[#88918C]">/ 4.00</span></div>
-              <div class="text-[12px] text-sage font-medium mt-2">Dean’s Honour List Eligible</div>
+              <div class="text-[34px] font-bold text-[#18221D]">${officialGPA} <span class="text-[16px] font-medium text-[#88918C]">/ 4.00</span></div>
+              <div class="text-[12px] text-sage font-medium mt-2">Verified · Fall Semester 2025</div>
             </div>
             <div class="bg-white border border-warmborder rounded-2xl p-6">
               <div class="text-[10px] font-semibold tracking-[0.18em] text-[#88918C] uppercase mb-2">NEWLY PUBLISHED</div>
@@ -1573,14 +1468,20 @@
             </div>
           </div>
 
-          <!-- Interactive Grade Breakdown & What-If Table -->
+          <!-- Official Read-Only Grade Breakdown Table -->
           <div class="bg-white border border-warmborder rounded-2xl p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-warmborder">
               <div>
                 <div class="text-[10.5px] font-semibold tracking-[0.18em] text-[#88918C] uppercase">FALL SEMESTER 2025</div>
-                <h2 class="text-[18px] font-bold text-[#18221D] mt-0.5">Course grades & What-If simulator</h2>
+                <h2 class="text-[18px] font-bold text-[#18221D] mt-0.5">Official course grades</h2>
               </div>
-              <span class="text-[12px] text-[#7A827D]">Select a target grade to preview GPA impact</span>
+              <span class="inline-flex items-center gap-1.5 text-[12px] text-[#7A827D]">
+                <svg class="w-3.5 h-3.5 text-[#88918C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4" />
+                </svg>
+                Grades are locked and managed by the Office of the Registrar
+              </span>
             </div>
 
             <div class="divide-y divide-warmborder/80">
@@ -1595,17 +1496,14 @@
                     <div class="text-[12.5px] text-[#7A827D] mt-0.5">${c.instructor} · ${c.credits} Credits</div>
                   </div>
 
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-5">
                     <div class="text-right">
                       <div class="text-[11px] text-[#88918C]">Grade Points</div>
                       <div class="text-[14px] font-bold text-[#18221D]">${GRADE_POINTS[c.grade].toFixed(1)} pts</div>
                     </div>
-                    <select onchange="simulateCourseGrade('${c.id}', this.value)" aria-label="Simulate grade for ${c.code}"
-                            class="bg-alabaster border border-warmborder rounded-xl px-3 py-2 text-[13px] font-bold text-forest-800 cursor-pointer">
-                      ${Object.keys(GRADE_POINTS).map((g) => `
-                        <option value="${g}" ${c.grade === g ? 'selected' : ''}>${g}</option>
-                      `).join('')}
-                    </select>
+                    <div class="min-w-[54px] text-center px-3.5 py-2 rounded-xl bg-[#E9F1E8] border border-[#D4E3D2] text-[13.5px] font-bold text-forest-800 select-none" title="Official Registrar Grade (Read-Only)">
+                      ${c.grade}
+                    </div>
                   </div>
                 </div>
               `).join('')}
@@ -1805,12 +1703,12 @@
           </div>
           <div class="mt-5 flex flex-col gap-3">
             ${[
-              { day: 'Monday', slots: ['10:00 AM · CS 241 Human–Computer Interaction (Design Studio 3B)', '02:00 PM · MA 202 Applied Statistics (Euler Wing 210)'] },
-              { day: 'Tuesday', slots: ['09:30 AM · CS 210 Data Structures & Algorithms (Turing Hall 104)'] },
-              { day: 'Wednesday', slots: ['10:00 AM · CS 241 Human–Computer Interaction (Design Studio 3B)', '02:00 PM · MA 202 Applied Statistics (Euler Wing 210)'] },
-              { day: 'Thursday', slots: ['09:30 AM · CS 210 Data Structures & Algorithms (Turing Hall 104)'] },
-              { day: 'Friday', slots: ['10:00 AM · RS 105 Research Methods (Northstar Library Seminar 2)'] }
-            ].map((d) => `
+          { day: 'Monday', slots: ['10:00 AM · CS 241 Human–Computer Interaction (Design Studio 3B)', '02:00 PM · MA 202 Applied Statistics (Euler Wing 210)'] },
+          { day: 'Tuesday', slots: ['09:30 AM · CS 210 Data Structures & Algorithms (Turing Hall 104)'] },
+          { day: 'Wednesday', slots: ['10:00 AM · CS 241 Human–Computer Interaction (Design Studio 3B)', '02:00 PM · MA 202 Applied Statistics (Euler Wing 210)'] },
+          { day: 'Thursday', slots: ['09:30 AM · CS 210 Data Structures & Algorithms (Turing Hall 104)'] },
+          { day: 'Friday', slots: ['10:00 AM · RS 105 Research Methods (Northstar Library Seminar 2)'] }
+        ].map((d) => `
               <div class="p-3.5 rounded-xl bg-alabaster border border-warmborder">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-1.5">${d.day}</div>
                 <div class="flex flex-col gap-1">
@@ -1940,7 +1838,7 @@
         { label: 'My Profile · Maya Chen (NS–20481)', sub: 'BSc Computer Science · Year 2', action: () => { closeActiveModal(); navigateTo('profile'); } },
         { label: 'Attendance · 92% Overall', sub: '47 / 51 classes attended · Weekly breakdown', action: () => { closeActiveModal(); navigateTo('attendance'); } },
         { label: 'My Courses · Fall Semester 2025', sub: '4 active courses (16 credits)', action: () => { closeActiveModal(); navigateTo('courses'); } },
-        { label: 'Results & GPA What-If Simulator', sub: 'Current GPA 2.83 / 4.0', action: () => { closeActiveModal(); navigateTo('results'); } },
+        { label: 'Results & Official Academic Record', sub: 'Official Term GPA 2.83 / 4.0 · Read-only', action: () => { closeActiveModal(); navigateTo('results'); } },
         { label: 'Open Weekly Class Timetable', sub: 'Mon–Fri room & lecture schedule', action: () => { closeActiveModal(); openTimetableModal(); } },
         ...state.courses.map((c) => ({
           label: `${c.code} · ${c.title}`,
@@ -2010,4 +1908,5 @@
     });
   </script>
 </body>
+
 </html>
