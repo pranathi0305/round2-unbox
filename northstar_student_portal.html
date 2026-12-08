@@ -307,7 +307,7 @@
 
       <!-- Bottom Footer -->
       <div class="flex items-center justify-between text-[12px] text-[#858D88] relative">
-        <span>© 2025 Northstar University</span>
+        <span>© <span class="current-year">2025</span> Northstar University</span>
 
         <!-- Interactive Language Selector -->
         <div class="relative">
@@ -631,7 +631,7 @@
       <!-- Subtle Portal Footer -->
       <footer
         class="px-5 sm:px-8 lg:px-10 py-4 border-t border-warmborder/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#8A928D] max-w-[1360px] w-full mx-auto">
-        <span>© 2025 Northstar University</span>
+        <span>© <span class="current-year">2025</span> Northstar University</span>
         <span class="inline-flex items-center gap-2 text-[#5E6862]">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
           All systems operational
@@ -802,7 +802,7 @@
       isAuthenticated: false,
       programTrack: 'Undergraduate',
       attendanceTerm: 'Fall semester',
-      officialGPA: '2.83',
+      officialGPA: '3.75',
       profile: {
         name: 'Maya Chen',
         initials: 'MC',
@@ -844,7 +844,7 @@
           title: 'Data Structures & Algorithms',
           instructor: 'Prof. Oliver James',
           grade: 'A-',
-          overviewPts: '0.0', // Displayed as 0.0 pts in Screenshot 2 row while grade is A-
+          overviewPts: '3.7',
           progress: 64,
           iconBg: 'bg-[#E6F1E9]',
           iconColor: 'text-[#3F7A52]',
@@ -994,6 +994,95 @@
       }
     };
 
+    const STORAGE_KEY = 'northstar-student-portal-v1';
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    function savePortalState() {
+      try {
+        const saved = {
+          isAuthenticated: state.isAuthenticated,
+          activeRoute: state.activeRoute,
+          lang: state.lang,
+          programTrack: state.programTrack,
+          attendanceTerm: state.attendanceTerm,
+          profile: state.profile,
+          settings: state.settings,
+          notifications: state.notifications.map(({ id, unread }) => ({ id, unread })),
+          courses: state.courses.map(({ id, progress, modules }) => ({
+            id,
+            progress,
+            modules: modules.map(({ done }) => done)
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (error) {
+        console.error('Unable to save Northstar portal data.', error);
+        showToast('Changes could not be saved in this browser');
+      }
+    }
+
+    function restorePortalState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!saved || typeof saved !== 'object') return;
+
+          if (saved.profile && typeof saved.profile === 'object') {
+            ['name', 'studentId', 'email', 'degree', 'year', 'faculty', 'graduation', 'status'].forEach((key) => {
+              if (typeof saved.profile[key] === 'string' && saved.profile[key].trim()) {
+                state.profile[key] = saved.profile[key].trim();
+              }
+            });
+            const names = state.profile.name.trim().split(/\s+/);
+            state.profile.initials = (names[0][0] + (names[1] ? names[1][0] : '')).toUpperCase();
+        }
+        if (saved.settings && typeof saved.settings === 'object') {
+          Object.keys(state.settings).forEach((key) => {
+            if (typeof saved.settings[key] === 'boolean') state.settings[key] = saved.settings[key];
+          });
+        }
+        if (Array.isArray(saved.notifications)) {
+          saved.notifications.forEach((item) => {
+            const notification = state.notifications.find((entry) => entry.id === item.id);
+            if (notification && typeof item.unread === 'boolean') notification.unread = item.unread;
+          });
+        }
+        if (Array.isArray(saved.courses)) {
+          saved.courses.forEach((savedCourse) => {
+            const course = state.courses.find((entry) => entry.id === savedCourse.id);
+            if (!course || !Array.isArray(savedCourse.modules)) return;
+            savedCourse.modules.forEach((done, index) => {
+              if (course.modules[index] && typeof done === 'boolean') course.modules[index].done = done;
+            });
+            const completed = course.modules.filter((module) => module.done).length;
+            course.progress = Number.isFinite(savedCourse.progress) && savedCourse.progress >= 0 && savedCourse.progress <= 100
+              ? savedCourse.progress
+              : Math.round((completed / course.modules.length) * 100);
+          });
+        }
+        if (['EN', 'ES', 'FR'].includes(saved.lang)) state.lang = saved.lang;
+        if (['Undergraduate', 'Honours Track'].includes(saved.programTrack)) state.programTrack = saved.programTrack;
+        if (Object.prototype.hasOwnProperty.call(state.attendanceByTerm, saved.attendanceTerm)) {
+          state.attendanceTerm = saved.attendanceTerm;
+        }
+        if (['overview', 'profile', 'attendance', 'courses', 'results', 'notifications', 'settings'].includes(saved.activeRoute)) {
+          state.activeRoute = saved.activeRoute;
+        }
+        state.isAuthenticated = saved.isAuthenticated === true;
+      } catch (error) {
+        console.error('Unable to restore Northstar portal data.', error);
+        showToast('Saved data could not be loaded; using the demo profile');
+      }
+    }
+
     // =========================================================================
     // LANDING SCREEN FUNCTIONS
     // =========================================================================
@@ -1015,6 +1104,7 @@
     }
 
     function setLanguage(lang) {
+      if (!I18N[lang]) return;
       state.lang = lang;
       document.getElementById('current-lang-label').textContent = lang;
       ['EN', 'ES', 'FR'].forEach((code) => {
@@ -1027,6 +1117,7 @@
       document.querySelector('[data-i18n="welcomeSub"]').innerHTML = copy.welcomeSub;
       document.querySelector('[data-i18n="exploreBtn"]').innerHTML = copy.exploreBtn;
       document.getElementById('lang-menu').classList.add('hidden');
+      savePortalState();
     }
 
     function fillMayaDemoCredentials() {
@@ -1055,11 +1146,12 @@
       const errBox = document.getElementById('login-error-msg');
 
       const validIds = ['maya.chen@northstar.edu', 'ns-20481', 'ns–20481', 'maya chen'];
-      const validPwds = ['northstar2025', 'maya123'];
+      const validPwds = ['northstar2025'];
 
       if (validIds.includes(rawId) && validPwds.includes(rawPwd)) {
         if (errBox) errBox.classList.add('hidden');
         state.isAuthenticated = true;
+        savePortalState();
         enterPortal();
         showToast('Signed in as Maya Chen (NS–20481)');
       } else {
@@ -1070,6 +1162,13 @@
     function enterPortal() {
       document.getElementById('landing-screen').classList.add('hidden');
       document.getElementById('portal-shell').classList.remove('hidden');
+      document.getElementById('sidebar-username').textContent = state.profile.name;
+      document.getElementById('sidebar-avatar').textContent = state.profile.initials;
+      document.getElementById('header-avatar').textContent = state.profile.initials;
+      document.getElementById('institution-subtitle').textContent = state.programTrack;
+      document.getElementById('track-check-undergrad').classList.toggle('hidden', state.programTrack !== 'Undergraduate');
+      document.getElementById('track-check-honours').classList.toggle('hidden', state.programTrack !== 'Honours Track');
+      setLanguage(state.lang);
       navigateTo(state.activeRoute || 'overview');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1077,6 +1176,8 @@
     function exitPortal() {
       state.isAuthenticated = false;
       state.activeRoute = 'overview';
+      savePortalState();
+      history.replaceState({ route: 'welcome' }, '', window.location.pathname + window.location.search);
       document.getElementById('portal-shell').classList.add('hidden');
       document.getElementById('landing-screen').classList.remove('hidden');
       const errBox = document.getElementById('login-error-msg');
@@ -1109,6 +1210,7 @@
       document.getElementById('track-check-undergrad').classList.toggle('hidden', track !== 'Undergraduate');
       document.getElementById('track-check-honours').classList.toggle('hidden', track !== 'Honours Track');
       document.getElementById('institution-menu').classList.add('hidden');
+      savePortalState();
       showToast(`Switched view to ${track}`);
     }
 
@@ -1129,8 +1231,14 @@
       if (headerNotifDot) headerNotifDot.classList.toggle('hidden', unreadCount === 0);
     }
 
-    function navigateTo(route) {
+    function navigateTo(route, updateHistory = true) {
+      const routes = ['overview', 'profile', 'attendance', 'courses', 'results', 'notifications', 'settings'];
+      if (!routes.includes(route)) return;
       state.activeRoute = route;
+      if (updateHistory && window.location.hash !== `#${route}`) {
+        history.pushState({ route }, '', `#${route}`);
+      }
+      savePortalState();
       updateNavActiveState(route);
       closeMobileSidebar();
 
@@ -1158,6 +1266,162 @@
     }
 
     // =========================================================================
+    // PAGE 2: PROFILE
+    // =========================================================================
+    function renderProfilePage() {
+      const p = state.profile;
+      const details = [
+        ['Student ID', p.studentId],
+        ['University email', p.email],
+        ['Degree programme', p.degree],
+        ['Year of study', p.year],
+        ['Faculty', p.faculty],
+        ['Expected graduation', p.graduation]
+      ];
+      return `
+        <div class="animate-view flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">YOUR ACCOUNT</div>
+              <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">My profile</h1>
+              <p class="text-[14px] text-[#6B736E] mt-1">Your student details and programme information.</p>
+            </div>
+            <button onclick="openEditProfileModal()" class="px-4 py-2.5 rounded-xl bg-forest-800 text-white text-[13px] font-semibold hover:bg-forest-900 transition cursor-pointer">Edit profile</button>
+          </div>
+          <section class="bg-white border border-warmborder rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-warmborder">
+              <div class="w-16 h-16 rounded-full bg-[#DCEBC4] text-forest-800 font-bold text-xl flex items-center justify-center">${escapeHtml(p.initials)}</div>
+              <div class="min-w-0">
+                <h2 class="text-[22px] font-bold text-[#18221D]">${escapeHtml(p.name)}</h2>
+                <p class="text-[13px] text-[#6B736E]">${escapeHtml(p.degree)} · ${escapeHtml(p.year)}</p>
+              </div>
+              <span class="sm:ml-auto px-3 py-1.5 rounded-full bg-[#E8EFE6] text-forest-800 text-[10px] font-bold tracking-[0.14em]">${escapeHtml(p.status)}</span>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+              ${details.map(([label, value]) => `
+                <div class="py-4 border-b border-warmborder/70">
+                  <dt class="text-[10px] font-semibold tracking-[0.16em] text-[#88918C] uppercase">${label}</dt>
+                  <dd class="text-[13.5px] font-semibold text-[#18221D] mt-1">${escapeHtml(value)}</dd>
+                </div>
+              `).join('')}
+            </dl>
+          </section>
+          <div class="bg-sand border border-[#E6E2D6] rounded-2xl p-5 flex items-start gap-3">
+            <span class="w-8 h-8 rounded-lg bg-white text-forest-800 flex items-center justify-center font-bold">i</span>
+            <p class="text-[12.5px] text-[#5B645F] leading-relaxed">Keep your contact details up to date. Official academic records are managed by the Northstar Registrar.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 3: ATTENDANCE
+    // =========================================================================
+    function selectAttendanceTerm(term) {
+      if (!Object.prototype.hasOwnProperty.call(state.attendanceByTerm, term)) return;
+      state.attendanceTerm = term;
+      savePortalState();
+      navigateTo('attendance');
+    }
+
+    function renderAttendancePage() {
+      const term = state.attendanceByTerm[state.attendanceTerm];
+      return `
+        <div class="animate-view flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">YOUR ACADEMIC RHYTHM</div>
+              <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">Attendance</h1>
+              <p class="text-[14px] text-[#6B736E] mt-1">Review your class participation and recent attendance records.</p>
+            </div>
+            <label class="text-[11px] font-semibold text-[#6B736E]">
+              <span class="block mb-1.5">ACADEMIC TERM</span>
+              <select onchange="selectAttendanceTerm(this.value)" class="px-3.5 py-2.5 rounded-xl bg-white border border-warmborder text-[13px] text-[#18221D]">
+                ${Object.keys(state.attendanceByTerm).map((name) => `<option value="${escapeHtml(name)}" ${name === state.attendanceTerm ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-warmborder rounded-2xl p-5"><div class="text-[10px] font-semibold tracking-[0.16em] text-[#88918C] uppercase">OVERALL ATTENDANCE</div><div class="text-[34px] font-bold text-[#18221D] mt-2">${term.overall}%</div><div class="text-[12px] text-sage mt-1">University guideline: 85%</div></div>
+            <div class="bg-white border border-warmborder rounded-2xl p-5"><div class="text-[10px] font-semibold tracking-[0.16em] text-[#88918C] uppercase">CLASSES ATTENDED</div><div class="text-[34px] font-bold text-[#18221D] mt-2">${term.attended}<span class="text-[16px] text-[#88918C] font-medium"> / ${term.total}</span></div><div class="text-[12px] text-[#6B736E] mt-1">${term.total - term.attended} missed sessions recorded</div></div>
+            <div class="bg-white border border-warmborder rounded-2xl p-5"><div class="text-[10px] font-semibold tracking-[0.16em] text-[#88918C] uppercase">ABSENCES</div><div class="text-[34px] font-bold text-[#18221D] mt-2">${escapeHtml(term.absences)}</div><div class="text-[12px] text-[#6B736E] mt-1">${escapeHtml(term.absenceNote)}</div></div>
+          </div>
+          <section class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
+            <div class="flex items-start sm:items-center justify-between gap-3 mb-5">
+              <div><h2 class="text-[17px] font-bold text-[#18221D]">Weekly attendance</h2><p class="text-[12px] text-[#7A827D] mt-1">Present and missed sessions by week</p></div>
+              <span class="px-2.5 py-1 rounded-lg bg-[#E8EFE6] text-forest-800 text-[11px] font-semibold">Current term</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 items-end">
+              ${term.weeks.map((week) => `
+                <div class="flex flex-col items-center gap-2 min-w-0">
+                  <span class="text-[10px] font-semibold text-[#6B736E]">${week.presentPct}%</span>
+                  <div class="w-full h-28 bg-alabaster rounded-lg flex items-end overflow-hidden border border-warmborder/70" title="${week.presentCount} attended, ${week.absentCount} missed">
+                    <div class="w-full bg-sage rounded-t-md" style="height:${Math.max(week.presentPct, 5)}%"></div>
+                  </div>
+                  <span class="text-[10px] text-[#7A827D]">${escapeHtml(week.label)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+          <section class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
+            <div class="pb-4 border-b border-warmborder"><h2 class="text-[17px] font-bold text-[#18221D]">Recent attendance</h2><p class="text-[12px] text-[#7A827D] mt-1">Latest recorded class sessions</p></div>
+            <div class="divide-y divide-warmborder/80">
+              ${term.recentLogs.map((log) => `
+                <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div><div class="text-[13px] font-semibold text-[#18221D]">${escapeHtml(log.course)}</div><div class="text-[11.5px] text-[#7A827D] mt-1">${escapeHtml(log.date)} · ${escapeHtml(log.time)}</div></div>
+                  <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg text-[11px] font-semibold ${log.status === 'Present' ? 'bg-[#E8EFE6] text-forest-800' : log.status === 'Excused' ? 'bg-sand text-[#725D37]' : 'bg-[#FBEAE5] text-[#9E472F]'}">${escapeHtml(log.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 4: COURSES
+    // =========================================================================
+    function renderCoursesPage() {
+      const completedModules = state.courses.reduce((total, course) => total + course.modules.filter((module) => module.done).length, 0);
+      const totalModules = state.courses.reduce((total, course) => total + course.modules.length, 0);
+      return `
+        <div class="animate-view flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="text-[10.5px] font-semibold tracking-[0.2em] text-[#88918C] uppercase mb-1.5">FALL SEMESTER · 16 CREDITS</div>
+              <h1 class="text-[32px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D]">My courses</h1>
+              <p class="text-[14px] text-[#6B736E] mt-1">Your active classes, course progress, and upcoming work.</p>
+            </div>
+            <button onclick="openTimetableModal()" class="self-start px-4 py-2.5 rounded-xl bg-white border border-warmborder text-[13px] font-semibold text-[#18221D] hover:bg-alabaster transition cursor-pointer">View timetable</button>
+          </div>
+          <div class="bg-sand border border-[#E6E2D6] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><div class="text-[10px] font-semibold tracking-[0.16em] text-[#7D796E] uppercase">LEARNING PROGRESS</div><div class="text-[14px] font-semibold text-[#18221D] mt-1">${completedModules} of ${totalModules} syllabus milestones complete</div></div>
+            <div class="flex items-center gap-3 sm:w-1/3"><div class="h-2 flex-1 rounded-full bg-white overflow-hidden"><div class="h-full bg-sage rounded-full" style="width:${Math.round(completedModules / totalModules * 100)}%"></div></div><span class="text-[12px] font-bold text-forest-800">${Math.round(completedModules / totalModules * 100)}%</span></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${state.courses.map((course) => `
+              <article class="bg-white border border-warmborder rounded-2xl p-5 sm:p-6">
+                <div class="flex items-start gap-3">
+                  <div class="w-11 h-11 rounded-xl ${course.iconBg} ${course.iconColor} flex items-center justify-center shrink-0 font-bold text-[11px]">${escapeHtml(course.code.replace(' ', ''))}</div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[10px] font-bold tracking-[0.14em] text-[#88918C] uppercase">${escapeHtml(course.code)} · ${course.credits} CREDITS</div>
+                    <h2 class="text-[16px] font-bold text-[#18221D] mt-1">${escapeHtml(course.title)}</h2>
+                    <p class="text-[12px] text-[#6B736E] mt-1">${escapeHtml(course.instructor)}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#E8EFE6] text-forest-800 text-[11px] font-bold">Grade ${escapeHtml(course.grade)}</span>
+                </div>
+                <div class="flex items-center justify-between mt-5 mb-2"><span class="text-[11.5px] font-semibold text-[#6B736E]">Course progress</span><span class="text-[11.5px] font-bold text-forest-800">${course.progress}%</span></div>
+                <div class="h-2 rounded-full bg-alabaster overflow-hidden"><div class="h-full bg-sage rounded-full transition-all" style="width:${course.progress}%"></div></div>
+                <div class="mt-4 p-3 rounded-xl bg-alabaster border border-warmborder/70"><div class="text-[9.5px] font-bold tracking-[0.14em] text-[#88918C] uppercase">UP NEXT</div><div class="text-[12px] font-semibold text-[#18221D] mt-1">${escapeHtml(course.nextDeadline)}</div></div>
+                <div class="flex items-center justify-between gap-3 mt-4"><span class="text-[11px] text-[#7A827D]">${escapeHtml(course.schedule)}</span><button onclick="openCourseModal('${course.id}')" class="shrink-0 text-[12px] font-semibold text-forest-800 hover:underline cursor-pointer">Course details →</button></div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
     // HELPER: MINI BAR SPARKLINE SVG
     // =========================================================================
     function renderSparklineBars(activeCount = 3) {
@@ -1176,7 +1440,10 @@
     // PAGE 1: OVERVIEW (Screenshot 2)
     // =========================================================================
     function getOfficialGPA() {
-      return state.officialGPA;
+      const totalCredits = state.courses.reduce((total, course) => total + course.credits, 0);
+      if (!totalCredits) return '0.00';
+      const points = state.courses.reduce((total, course) => total + (GRADE_POINTS[course.grade] || 0) * course.credits, 0);
+      return (points / totalCredits).toFixed(2);
     }
 
     function renderOverviewPage() {
@@ -1194,11 +1461,11 @@
                   <circle cx="12" cy="12" r="4" />
                   <path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
                 </svg>
-                <span>MONDAY, OCTOBER 20, 2025 &nbsp;·&nbsp; WEEK 08</span>
+                <span>${new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date()).toUpperCase()} &nbsp;·&nbsp; WEEK 08</span>
               </div>
 
               <h1 class="text-[30px] sm:text-[36px] font-bold tracking-[-0.025em] text-[#18221D] leading-tight">
-                Good morning, <span class="font-editorial italic font-normal text-[#4E6B56] text-[36px] sm:text-[42px]">${firstName}.</span>
+                    Good morning, <span class="font-editorial italic font-normal text-[#4E6B56] text-[36px] sm:text-[42px]">${escapeHtml(firstName)}.</span>
               </h1>
 
               <p class="text-[13.5px] text-[#666A63] mt-1.5 mb-5">
@@ -1441,8 +1708,8 @@
                 </svg>
                 Official Registrar Record · Read-only
               </span>
-              <button onclick="showToast('Official Fall 2025 Unofficial Transcript PDF prepared!')" class="px-4 py-2.5 rounded-xl bg-forest-800 text-white text-[13px] font-semibold hover:bg-forest-900 transition cursor-pointer">
-                Download transcript
+              <button onclick="downloadTranscript()" class="px-4 py-2.5 rounded-xl bg-forest-800 text-white text-[13px] font-semibold hover:bg-forest-900 transition cursor-pointer">
+                Download transcript CSV
               </button>
             </div>
           </div>
@@ -1518,6 +1785,7 @@
     // =========================================================================
     function markAllNotificationsRead() {
       state.notifications.forEach((n) => (n.unread = false));
+      savePortalState();
       updateNavActiveState('notifications');
       navigateTo('notifications');
       showToast('All notifications marked as read');
@@ -1527,6 +1795,7 @@
       const item = state.notifications.find((n) => n.id === id);
       if (item) {
         item.unread = !item.unread;
+        savePortalState();
         updateNavActiveState('notifications');
         navigateTo('notifications');
       }
@@ -1574,7 +1843,9 @@
     // PAGE 7: SETTINGS
     // =========================================================================
     function toggleSetting(key) {
+      if (!Object.prototype.hasOwnProperty.call(state.settings, key)) return;
       state.settings[key] = !state.settings[key];
+      savePortalState();
       navigateTo('settings');
       showToast('Preferences saved');
     }
@@ -1630,10 +1901,11 @@
 
     function toggleCourseModule(courseId, moduleIdx) {
       const course = state.courses.find((c) => c.id === courseId);
-      if (!course) return;
+      if (!course || !course.modules[moduleIdx]) return;
       course.modules[moduleIdx].done = !course.modules[moduleIdx].done;
       const doneCount = course.modules.filter((m) => m.done).length;
       course.progress = Math.round((doneCount / course.modules.length) * 100);
+      savePortalState();
       openCourseModal(courseId);
       if (state.activeRoute === 'courses') navigateTo('courses');
       if (state.activeRoute === 'overview') navigateTo('overview');
@@ -1732,19 +2004,19 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-5">
             <div>
               <label class="block text-[11.5px] font-semibold text-[#6B736E] mb-1">Full name</label>
-              <input id="edit-name" type="text" required value="${p.name}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
+              <input id="edit-name" type="text" required value="${escapeHtml(p.name)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
             </div>
             <div>
               <label class="block text-[11.5px] font-semibold text-[#6B736E] mb-1">University email</label>
-              <input id="edit-email" type="email" required value="${p.email}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
+              <input id="edit-email" type="email" required value="${escapeHtml(p.email)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
             </div>
             <div>
               <label class="block text-[11.5px] font-semibold text-[#6B736E] mb-1">Degree programme</label>
-              <input id="edit-degree" type="text" required value="${p.degree}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
+              <input id="edit-degree" type="text" required value="${escapeHtml(p.degree)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
             </div>
             <div>
               <label class="block text-[11.5px] font-semibold text-[#6B736E] mb-1">Faculty</label>
-              <input id="edit-faculty" type="text" required value="${p.faculty}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
+              <input id="edit-faculty" type="text" required value="${escapeHtml(p.faculty)}" class="w-full px-3.5 py-2.5 rounded-xl border border-warmborder bg-alabaster text-[13.5px] font-medium" />
             </div>
           </div>
           <div class="flex items-center justify-end gap-2.5">
@@ -1762,17 +2034,16 @@
       const newDegree = document.getElementById('edit-degree').value.trim();
       const newFaculty = document.getElementById('edit-faculty').value.trim();
 
-      if (newName) {
-        state.profile.name = newName;
-        const parts = newName.split(' ');
-        state.profile.initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
-        document.getElementById('sidebar-username').textContent = state.profile.name;
-        document.getElementById('sidebar-avatar').textContent = state.profile.initials;
-        document.getElementById('header-avatar').textContent = state.profile.initials;
-      }
-      if (newEmail) state.profile.email = newEmail;
-      if (newDegree) state.profile.degree = newDegree;
-      if (newFaculty) state.profile.faculty = newFaculty;
+      state.profile.name = newName;
+      const parts = newName.split(/\s+/);
+      state.profile.initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+      document.getElementById('sidebar-username').textContent = state.profile.name;
+      document.getElementById('sidebar-avatar').textContent = state.profile.initials;
+      document.getElementById('header-avatar').textContent = state.profile.initials;
+      state.profile.email = newEmail;
+      state.profile.degree = newDegree;
+      state.profile.faculty = newFaculty;
+      savePortalState();
 
       closeActiveModal();
       navigateTo('profile');
@@ -1792,11 +2063,11 @@
           <div class="my-5 flex flex-col gap-3 text-[13px]">
             <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
               <div class="font-bold text-[#18221D]">Academic Advising & Registrar</div>
-              <div class="text-[#6B736E] mt-0.5">Northstar Quad · East Hall 102 · advising@northstar.edu</div>
+              <div class="text-[#6B736E] mt-0.5">Northstar Quad · East Hall 102 · <a class="text-forest-800 hover:underline" href="mailto:advising@northstar.edu">advising@northstar.edu</a></div>
             </div>
             <div class="p-4 rounded-xl bg-alabaster border border-warmborder">
               <div class="font-bold text-[#18221D]">IT & Student Portal Helpdesk</div>
-              <div class="text-[#6B736E] mt-0.5">24/7 Live Support · Ext. 4400 · helpdesk@northstar.edu</div>
+              <div class="text-[#6B736E] mt-0.5">24/7 Student Support · Ext. 4400 · <a class="text-forest-800 hover:underline" href="mailto:helpdesk@northstar.edu">helpdesk@northstar.edu</a></div>
             </div>
           </div>
           <div class="flex justify-end">
@@ -1838,7 +2109,7 @@
         { label: 'My Profile · Maya Chen (NS–20481)', sub: 'BSc Computer Science · Year 2', action: () => { closeActiveModal(); navigateTo('profile'); } },
         { label: 'Attendance · 92% Overall', sub: '47 / 51 classes attended · Weekly breakdown', action: () => { closeActiveModal(); navigateTo('attendance'); } },
         { label: 'My Courses · Fall Semester 2025', sub: '4 active courses (16 credits)', action: () => { closeActiveModal(); navigateTo('courses'); } },
-        { label: 'Results & Official Academic Record', sub: 'Official Term GPA 2.83 / 4.0 · Read-only', action: () => { closeActiveModal(); navigateTo('results'); } },
+        { label: 'Results & Official Academic Record', sub: `Official Term GPA ${getOfficialGPA()} / 4.0 · Read-only`, action: () => { closeActiveModal(); navigateTo('results'); } },
         { label: 'Open Weekly Class Timetable', sub: 'Mon–Fri room & lecture schedule', action: () => { closeActiveModal(); openTimetableModal(); } },
         ...state.courses.map((c) => ({
           label: `${c.code} · ${c.title}`,
@@ -1852,7 +2123,7 @@
       if (!list) return;
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="py-8 text-center text-[13px] text-[#88918C]">No matching items found for "${query}"</div>`;
+        list.innerHTML = `<div class="py-8 text-center text-[13px] text-[#88918C]">No matching items found for "${escapeHtml(query)}"</div>`;
         return;
       }
 
@@ -1866,6 +2137,41 @@
           <span class="text-xs text-[#88918C]">↵</span>
         </button>
       `).join('');
+    }
+
+    function downloadTranscript() {
+      const csvCell = (value) => {
+        let text = String(value);
+        if (/^[=+\-@]/.test(text)) text = `'${text}`;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      const rows = [
+        ['Northstar University', 'Unofficial student transcript'],
+        ['Student', state.profile.name],
+        ['Student ID', state.profile.studentId],
+        ['Term', 'Fall Semester 2025'],
+        ['Term GPA', getOfficialGPA()],
+        [],
+        ['Course code', 'Course title', 'Instructor', 'Credits', 'Grade', 'Grade points']
+      ];
+      state.courses.forEach((course) => rows.push([
+        course.code,
+        course.title,
+        course.instructor,
+        course.credits,
+        course.grade,
+        (GRADE_POINTS[course.grade] || 0).toFixed(1)
+      ]));
+      const csv = '\uFEFF' + rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'northstar-unofficial-transcript.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Transcript downloaded');
     }
 
     // =========================================================================
@@ -1892,6 +2198,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) {
+        e.preventDefault();
+        e.target.click();
+        return;
+      }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (!document.getElementById('portal-shell').classList.contains('hidden')) {
@@ -1903,8 +2214,26 @@
     });
 
     // Initialize initial campus illustration on load
+    window.addEventListener('popstate', () => {
+      if (!state.isAuthenticated) return;
+      const route = window.location.hash.slice(1);
+      navigateTo(route || 'overview', false);
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      restorePortalState();
+      setLanguage(state.lang);
+      document.querySelectorAll('.current-year').forEach((element) => {
+        element.textContent = String(new Date().getFullYear());
+      });
       renderCampusSlide();
+      const requestedRoute = window.location.hash.slice(1);
+      if (state.isAuthenticated) {
+        if (['overview', 'profile', 'attendance', 'courses', 'results', 'notifications', 'settings'].includes(requestedRoute)) {
+          state.activeRoute = requestedRoute;
+        }
+        enterPortal();
+      }
     });
   </script>
 </body>
